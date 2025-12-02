@@ -155,7 +155,7 @@ export const getHeadConfig: GetHeadConfig<TemplateRenderProps> = ({
 
 
   return {
-    title: metaTitle,
+    title: "DMart",
     charset: "UTF-8",
     viewport: "width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=0",
     tags: [
@@ -411,7 +411,7 @@ const Country: Template<TemplateRenderProps> = ({
 
 
         <Header
-          wellLogo={_site.c_headerLogo?.headerLogo}
+          wellLogo={_site?.c_headerLogo?.headerLogo}
           headerLinks={_site.c_headerMenu?.headerMenu}
           // findPharmacy={_site.c_findAPharmacy}
         />

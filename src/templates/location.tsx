@@ -152,7 +152,7 @@ export const config: TemplateConfig = {
 
     // The entity language profiles that documents will be generated for.
     localization: {
-      locales: [AnswerExperienceConfig.locale],
+      locales: ["en","fr"],
       primary: false,
     },
   },
@@ -176,7 +176,7 @@ export const getPath: GetPath<TemplateProps> = ({ document }) => {
   // }
   // return url;
 
-  return document.id;
+  return document.meta.locale + "/"+ document.id;
 };
 
 /**
@@ -185,9 +185,9 @@ export const getPath: GetPath<TemplateProps> = ({ document }) => {
  * NOTE: This currently has no impact on the local dev path. Redirects will be setup on
  * a new deploy.
  */
-export const getRedirects: GetRedirects<TemplateProps> = ({ document }) => {
-  return [`index-old/${document.id.toString()}`];
-};
+// export const getRedirects: GetRedirects<TemplateProps> = ({ document }) => {
+//   return [`index-old/${document.id.toString()}`];
+// };
 
 export const getHeadConfig: GetHeadConfig<TemplateRenderProps> = ({
   document,
@@ -209,7 +209,7 @@ export const getHeadConfig: GetHeadConfig<TemplateRenderProps> = ({
     ? document.c_metaTitle
     : `${document.name} | Online pharmacy, prescriptions and local chemists UK - Well Pharmacy`;
   return {
-    title: metaTitle,
+    title: "DMart",
     charset: "UTF-8",
     viewport:
       "width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=0",
@@ -473,7 +473,7 @@ const Location: Template<ExternalApiRenderData> = ({
   //     name: document.name,
   //   },
   // });
-  console.log("Site is", _site);
+  // console.log("Site is", _site);
   // console.log("Available Amenities Data is", c_availableAmenities);
 
   return (
@@ -551,8 +551,8 @@ const Location: Template<ExternalApiRenderData> = ({
         enableTrackingCookie={AnalyticsEnableTrackingCookie}
       >
         <Header
-          wellLogo={_site.c_headerLogo?.headerLogo}
-          headerLinks={_site.c_headerMenu?.headerMenu}
+          wellLogo={_site?.c_headerLogo?.headerLogo}
+          headerLinks={_site?.c_headerMenu?.headerMenu}
           // findPharmacy={_site.c_findAPharmacy}
         />
 
@@ -685,8 +685,8 @@ const Location: Template<ExternalApiRenderData> = ({
           </a>
         </div>
         <Footer
-          footerLogo={_site.c_footerLogo?.footerLogo}
-          footerLinks={_site.c_footermenu?.footerMenu2}
+          footerLogo={_site?.c_footerLogo?.footerLogo}
+          footerLinks={_site?.c_footermenu?.footerMenu2}
         />
       </AnalyticsProvider>
     </>
